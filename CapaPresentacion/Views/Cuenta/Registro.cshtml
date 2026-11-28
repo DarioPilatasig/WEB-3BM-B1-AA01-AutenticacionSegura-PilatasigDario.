@@ -1,0 +1,42 @@
+﻿@model CapaPresentacion.Models.RegistroViewModel
+@{
+    ViewData["Title"] = "Registro de cliente";
+}
+
+<h2>Registro de cliente</h2>
+
+<form asp-action="Registro" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="NombreCompleto" class="form-label"></label>
+        <input asp-for="NombreCompleto" class="form-control" />
+        <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ConfirmarPassword" class="form-label"></label>
+        <input asp-for="ConfirmarPassword" class="form-control" />
+        <span asp-validation-for="ConfirmarPassword" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrarse</button>
+    <a asp-action="Login" class="btn btn-link">Ya tengo cuenta</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

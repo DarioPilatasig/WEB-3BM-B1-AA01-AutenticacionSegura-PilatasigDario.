@@ -1,0 +1,39 @@
+﻿@model CapaPresentacion.Models.PerfilViewModel
+@{
+    ViewData["Title"] = "Mi perfil";
+}
+
+<h2>Mi perfil</h2>
+
+@if (TempData["MensajeExito"] is string msgExito)
+{
+    <div class="alert alert-success">@msgExito</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Nombre completo</dt>
+    <dd class="col-sm-9">@Model.NombreCompleto</dd>
+
+    <dt class="col-sm-3">Correo electrónico</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Rol</dt>
+    <dd class="col-sm-9">@Model.Rol</dd>
+
+    <dt class="col-sm-3">Estado de cuenta</dt>
+    <dd class="col-sm-9">@(Model.Activo ? "Activa" : "Deshabilitada")</dd>
+</dl>
+
+<div class="d-flex gap-2">
+    <a asp-action="CambiarPassword" class="btn btn-warning">Cambiar contraseña</a>
+
+    @if (User.IsInRole("Administrador"))
+    {
+        <a asp-controller="AdminUsuarios" asp-action="Index" class="btn btn-dark">Administrar usuarios</a>
+    }
+
+    <form asp-controller="Cuenta" asp-action="Logout" method="post" class="d-inline">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-outline-danger">Cerrar sesión</button>
+    </form>
+</div>

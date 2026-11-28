@@ -1,0 +1,60 @@
+﻿@model List<CapaPresentacion.Models.AdminUsuarioItemViewModel>
+@{
+    ViewData["Title"] = "Administración de usuarios";
+}
+
+<h2>Administración de usuarios</h2>
+
+@if (TempData["MensajeExito"] is string msgExito)
+{
+    <div class="alert alert-success">@msgExito</div>
+}
+@if (TempData["MensajeError"] is string msgError)
+{
+    <div class="alert alert-danger">@msgError</div>
+}
+
+<table class="table table-bordered table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol actual</th>
+            <th>Estado</th>
+            <th>Cambiar rol</th>
+            <th>Cambiar estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.NombreCompleto</td>
+                <td>@u.Email</td>
+                <td>@u.RolActual</td>
+                <td>@(u.Activo ? "Activo" : "Inactivo")</td>
+                <td>
+                    <form asp-action="CambiarRol" method="post" class="d-flex gap-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="usuarioId" value="@u.Id" />
+                        <select name="nuevoRol" class="form-select form-select-sm w-auto">
+                            <option value="Cliente" selected="@(u.RolActual == "Cliente")">Cliente</option>
+                            <option value="Administrador" selected="@(u.RolActual == "Administrador")">Administrador</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Guardar rol</button>
+                    </form>
+                </td>
+                <td>
+                    <form asp-action="CambiarEstado" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="usuarioId" value="@u.Id" />
+                        <input type="hidden" name="activo" value="@((!u.Activo).ToString().ToLower())" />
+                        <button type="submit" class="btn btn-sm @(u.Activo ? "btn-outline-danger" : "btn-outline-success")">
+                            @(u.Activo ? "Deshabilitar" : "Habilitar")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

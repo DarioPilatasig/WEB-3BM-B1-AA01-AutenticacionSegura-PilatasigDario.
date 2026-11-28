@@ -1,0 +1,290 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<style>
+    .taller-hero {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        background: linear-gradient(120deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+        color: #ffffff;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+    }
+
+    .taller-hero-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.85fr;
+        gap: 2rem;
+        align-items: center;
+        padding: 3rem;
+    }
+
+    @@media (max-width: 991px) {
+        .taller-hero-grid {
+            grid-template-columns: 1fr;
+            padding: 2rem 1.5rem;
+        }
+    }
+
+    .taller-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: rgba(250, 204, 21, 0.16);
+        color: #facc15;
+        border: 1px solid rgba(250, 204, 21, 0.35);
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .taller-hero-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(8px);
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .taller-hero-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .servicio-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #ffffff;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .servicio-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+        }
+
+    .servicio-img-wrap {
+        position: relative;
+        height: 210px;
+        background: #1e293b;
+        overflow: hidden;
+    }
+
+        .servicio-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+    .servicio-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+
+    .cita-banner {
+        background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 100%);
+        color: #ffffff;
+        border-radius: 16px;
+        padding: 2.25rem;
+        box-shadow: 0 12px 28px rgba(29, 78, 216, 0.2);
+    }
+</style>
+
+<!-- HERO PRINCIPAL -->
+<section class="taller-hero mb-5">
+    <div class="taller-hero-grid">
+        <div>
+            <div class="taller-badge">
+                <span>★</span> Taller Automotriz Profesional • Atención con Cita
+            </div>
+            <h1 class="display-5 fw-bold lh-sm mb-3">
+                Tu vehículo en manos expertas, <span class="text-warning">sin demoras</span>
+            </h1>
+            <p class="fs-5 text-light opacity-75 mb-4">
+                Registra tu cuenta de cliente, agenda el ingreso de tu carro y lleva el control de tus revisiones, diagnósticos y mantenimientos en un solo lugar.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <a asp-controller="Perfil" asp-action="Index" class="btn btn-warning btn-lg fw-bold text-dark px-4">
+                        Mi perfil y citas
+                    </a>
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <a asp-controller="AdminUsuarios" asp-action="Index" class="btn btn-outline-light btn-lg px-4">
+                            Administrar usuarios
+                        </a>
+                    }
+                }
+                else
+                {
+                    <a asp-controller="Cuenta" asp-action="Registro" class="btn btn-warning btn-lg fw-bold text-dark px-4">
+                        Registrar cliente / Cita
+                    </a>
+                    <a asp-controller="Cuenta" asp-action="Login" class="btn btn-outline-light btn-lg px-4">
+                        Iniciar sesión
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="taller-hero-card">
+            <img src="~/images/taller-hero.svg"
+                 asp-append-version="true"
+                 alt="Recepción y control de citas en el taller automotriz"
+                 class="taller-hero-img" />
+            <div class="p-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-bold text-warning">Recepción y Control de Citas</span>
+                    <span class="badge bg-success">Disponible</span>
+                </div>
+                <p class="small text-light opacity-75 mb-0">
+                    Registro rápido de clientes, historial de atención y seguimiento de estado de cuenta.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3 SERVICIOS PRINCIPALES -->
+<section class="mb-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+        <div>
+            <span class="text-primary fw-bold text-uppercase small">Servicios del Taller</span>
+            <h2 class="fw-bold mb-1">Nuestros 3 Servicios Principales</h2>
+            <p class="text-muted mb-0">Soluciones claras y confiables para el cuidado diario de tu automóvil.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- SERVICIO 1 -->
+        <div class="col-md-4">
+            <div class="card servicio-card h-100 shadow-sm">
+                <div class="servicio-img-wrap">
+                    <span class="servicio-tag bg-warning text-dark">01 • Preventivo</span>
+                    <img src="~/images/servicio-preventivo.svg"
+                         asp-append-version="true"
+                         alt="Mantenimiento preventivo automotriz" />
+                </div>
+                <div class="card-body d-flex flex-column p-4">
+                    <h4 class="card-title fw-bold">Mantenimiento Preventivo</h4>
+                    <p class="card-text text-muted flex-grow-1">
+                        Cambio de aceite y filtros, revisión de niveles de fluidos, inspección de correas y chequeo general para evitar averías en carretera.
+                    </p>
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                        <span class="small fw-semibold text-secondary">Revisiones periódicas</span>
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <a asp-controller="Perfil" asp-action="Index" class="btn btn-sm btn-dark px-3">Ver perfil</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Cuenta" asp-action="Registro" class="btn btn-sm btn-primary px-3">Agendar cita</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SERVICIO 2 -->
+        <div class="col-md-4">
+            <div class="card servicio-card h-100 shadow-sm">
+                <div class="servicio-img-wrap">
+                    <span class="servicio-tag bg-primary text-white">02 • Diagnóstico</span>
+                    <img src="~/images/servicio-diagnostico.svg"
+                         asp-append-version="true"
+                         alt="Diagnóstico automotriz y escáner" />
+                </div>
+                <div class="card-body d-flex flex-column p-4">
+                    <h4 class="card-title fw-bold">Diagnóstico y Escaneo</h4>
+                    <p class="card-text text-muted flex-grow-1">
+                        Detección precisa de fallas electrónicas, testigos encendidos en el tablero, sensores, batería y sistema de encendido antes de reparar.
+                    </p>
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                        <span class="small fw-semibold text-secondary">Evaluación técnica</span>
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <a asp-controller="Perfil" asp-action="Index" class="btn btn-sm btn-dark px-3">Ver perfil</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Cuenta" asp-action="Registro" class="btn btn-sm btn-primary px-3">Agendar cita</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SERVICIO 3 -->
+        <div class="col-md-4">
+            <div class="card servicio-card h-100 shadow-sm">
+                <div class="servicio-img-wrap">
+                    <span class="servicio-tag bg-success text-white">03 • Mecánica</span>
+                    <img src="~/images/servicio-mecanica.svg"
+                         asp-append-version="true"
+                         alt="Reparación mecánica, frenos y suspensión" />
+                </div>
+                <div class="card-body d-flex flex-column p-4">
+                    <h4 class="card-title fw-bold">Frenos, Suspensión y Motor</h4>
+                    <p class="card-text text-muted flex-grow-1">
+                        Cambio de pastillas y discos de freno, amortiguadores, rótulas, embrague y ajustes mecánicos para garantizar estabilidad y frenado seguro.
+                    </p>
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                        <span class="small fw-semibold text-secondary">Seguridad vial</span>
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <a asp-controller="Perfil" asp-action="Index" class="btn btn-sm btn-dark px-3">Ver perfil</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Cuenta" asp-action="Registro" class="btn btn-sm btn-primary px-3">Agendar cita</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BLOQUE DE REGISTRO DE CLIENTE / CITA -->
+<section class="cita-banner mb-4">
+    <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+            <h3 class="fw-bold mb-1">¿Listo para registrar tu cuenta de cliente o programar tu visita?</h3>
+            <p class="mb-0 text-light opacity-75">
+                Crea tu usuario en segundos para acceder a tu perfil o inicia sesión si ya estás registrado en el sistema.
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <a asp-controller="Perfil" asp-action="Index" class="btn btn-warning fw-bold text-dark px-4 py-2">
+                    Ir a mi perfil
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Cuenta" asp-action="Registro" class="btn btn-warning fw-bold text-dark px-4 py-2 me-2">
+                    Registrar cliente
+                </a>
+                <a asp-controller="Cuenta" asp-action="Login" class="btn btn-light fw-semibold text-dark px-4 py-2">
+                    Ingresar
+                </a>
+            }
+        </div>
+    </div>
+</section>
